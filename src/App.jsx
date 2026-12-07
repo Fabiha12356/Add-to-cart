@@ -3,10 +3,11 @@ import { useState } from 'react'
 
 
 import React from 'react'
+import Header from './Components/Header'
 
 export const App = () => {
   return (
-    <div>App</div>
+<Header/>
   )
 }
 
