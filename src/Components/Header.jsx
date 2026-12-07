@@ -1,8 +1,11 @@
 import React from 'react'
-import { NavLink } from 'react-router-dom'
+import { Link,Routes,Route} from 'react-router-dom'
+import Cards from './Cards'
+import Carts from './Carts'
 
 const Header = () => {
   return (
+   <>
     <nav className="bg-white shadow-sm border-b border-gray-100 px-4 sm:px-8 py-4">
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
 
@@ -12,13 +15,13 @@ const Header = () => {
 
         <div className="flex items-center gap-5 sm:gap-8 text-sm sm:text-base text-gray-600 font-medium">
 
-          <span className="text-indigo-600 cursor-pointer">
-            Products
-          </span>
+          <Link to={'/'} className="text-indigo-600 cursor-pointer">
+               Products
+          </Link>
 
-          <span className="cursor-pointer hover:text-indigo-600">
+          <Link to={'/carts'} className="cursor-pointer hover:text-indigo-600">
             Cart
-          </span>
+          </Link>
 
           <span className="cursor-pointer hover:text-indigo-600">
             <i className="fa-solid fa-cart-shopping"></i>
@@ -30,6 +33,15 @@ const Header = () => {
         </div>
       </div>
     </nav>
+
+
+<Routes>
+    <Route path='/' element={<Cards/>}/>
+    <Route path='/carts' element={<Carts/>}/>
+</Routes>
+
+
+   </>
  
 
   )
